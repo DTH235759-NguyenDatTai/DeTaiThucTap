@@ -14,9 +14,10 @@ Dự án web bán quần áo (`clothing_store`) tách biệt **Frontend** và **
   - Linter: `oxlint` (`^1.97.0`) với plugin `react`, `oxc`
   - Giao diện CSS thuần (biến màu tại `src/index.css`, không dùng framework CSS ngoài)
 - **Backend (`backend/`)**:
-  - **PHP thuần (>= 8.0)**, không phụ thuộc Composer (`spl_autoload_register` ánh xạ `App\*` -> `backend/src/`)
-  - Kết nối DB qua `PDO` (`utf8mb4`, prepared statements thật `ATTR_EMULATE_PREPARES => false`)
-  - Xác thực **JWT HS256 thuần PHP** (`hash_hmac`) + mật khẩu `PASSWORD_BCRYPT`
+  - **Laravel (PHP >= 8.2, cài đặt & quản lý bằng Composer)** — **mặc định và bắt buộc dùng Laravel**, không sử dụng PHP thuần, framework khác hay ngôn ngữ lập trình khác cho backend.
+  - Kết nối DB qua Eloquent ORM / Query Builder (`mysql`, `utf8mb4`, truy vấn tham số hóa)
+  - Xác thực **Bearer JWT HS256** + mật khẩu `PASSWORD_BCRYPT` (`Hash::make` / `password_verify`)
+  - Hợp đồng API chuẩn tại `docs/api-contract.md`
 - **Cơ sở dữ liệu**:
   - **MySQL 8.0** (`clothing_store`), định nghĩa schema & dữ liệu mẫu tại `backend/database.sql`
   - 6 bảng: `users`, `categories`, `products`, `product_variants`, `orders`, `order_items`
@@ -27,20 +28,22 @@ Dự án web bán quần áo (`clothing_store`) tách biệt **Frontend** và **
 DeTai/
 ├── GEMINI.md                     # Quy tắc xử lý lỗi (phân tích trước, chỉ sửa khi được yêu cầu)
 ├── AGENTS.md                     # Tài liệu hướng dẫn dự án cho agent
-├── backend/
-│   ├── .env                      # Cấu hình DB, JWT_SECRET, CORS, APP_ENV (không commit)
-│   ├── .env.example              # Mẫu cấu hình môi trường
-│   ├── .htaccess                 # Chặn truy cập file nhạy cảm & chuyển hướng Apache vào public/
+├── docs/
+│   ├── api-contract.md           # Hợp đồng REST API chuẩn giữa Frontend và Backend
+│   └── frontend-structure.md     # Tài liệu cấu trúc Frontend
+├── tasks/                        # Danh sách task giao cho Codex (backend-*.md)
+├── backend/                      # Laravel REST API (mặc định & bắt buộc dùng Laravel)
+│   ├── .env                      # Cấu hình DB, APP_KEY, JWT_SECRET, CORS (không commit)
+│   ├── .env.example              # Mẫu cấu hình môi trường Laravel
+│   ├── composer.json             # Dependencies Laravel & JWT
+│   ├── artisan                   # Laravel CLI
 │   ├── database.sql              # Schema & seed data MySQL (clothing_store)
-│   ├── README.md                 # Tài liệu chi tiết các REST API endpoints
-│   ├── public/
-│   │   ├── .htaccess             # Rewrite toàn bộ route về index.php, giữ Authorization header
-│   │   └── index.php             # Front controller: autoload, env, CORS, error handler, routes
-│   └── src/
-│       ├── Config/               # Env.php, Database.php
-│       ├── Core/                 # Router.php, Request.php, Response.php, Jwt.php, Validator.php
-│       ├── Middleware/           # AuthMiddleware.php (requireAuth, optionalAuth, requireAdmin)
-│       └── Controllers/          # Health, Auth, User, Category, Product, Variant, Order, Admin
+│   ├── app/                      # Models, Http/Controllers, Http/Middleware, Http/Requests, Services
+│   ├── bootstrap/                # Khởi tạo ứng dụng Laravel
+│   ├── config/                   # Cấu hình app, database, cors, auth...
+│   ├── routes/
+│   │   └── api.php               # Toàn bộ API routes (/api/*)
+│   └── tests/Feature/            # Feature tests cho REST API
 └── frontend/
     ├── index.html
     ├── package.json              # Scripts: dev, build, lint, preview
@@ -62,15 +65,19 @@ DeTai/
 2. Tạo database `clothing_store` và import `backend/database.sql`.
 3. Kiểm tra thông số kết nối trong `backend/.env` (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`).
 
-### Chạy Backend PHP
+### Chạy Backend Laravel
 Mở terminal tại `D:\Code\DeTai\backend`:
 ```powershell
-C:\xampp\php\php.exe -S localhost:8000 -t public
+C:\xampp\php\php.exe artisan serve --host=127.0.0.1 --port=8000
 ```
-- Kiểm tra nhanh: `http://localhost:8000/api/health`
-- Kiểm tra cú pháp tất cả file PHP:
+- Kiểm tra nhanh: `http://127.0.0.1:8000/api/health`
+- Kiểm tra danh sách route API:
   ```powershell
-  Get-ChildItem -Path D:\Code\DeTai\backend -Filter *.php -Recurse | ForEach-Object { C:\xampp\php\php.exe -l $_.FullName }
+  C:\xampp\php\php.exe artisan route:list --path=api
+  ```
+- Chạy test backend:
+  ```powershell
+  C:\xampp\php\php.exe artisan test
   ```
 
 ### Chạy Frontend React
@@ -83,17 +90,18 @@ npm.cmd run build     # Build production ra frontend/dist/
 
 ## 4. Quy ước code & Kiến trúc
 
-### Backend (PHP)
-- **Strict types & Autoload**: Mọi file PHP trong `src/` dùng `declare(strict_types=1);` và namespace `App\...` khớp đường dẫn thư mục.
-- **Tương thích cú pháp**: Khi đăng ký route/middleware trong `public/index.php`, dùng `[ClassName::class, 'method']` (tránh syntax `...` chỉ có từ PHP 8.1+ nếu cần giữ tương thích PHP 8.0+).
-- **Chuẩn JSON Response** (qua `Response::success` / `Response::error`):
+### Backend (Laravel — Mặc định & Bắt buộc)
+- **Framework bắt buộc**: Mọi tính năng backend mới hoặc chỉnh sửa phải triển khai trên **Laravel** (`backend/`). Không tạo backend bằng PHP thuần, framework khác hoặc ngôn ngữ lập trình khác.
+- **Strict types & Chuẩn Laravel**: Các file PHP tự viết dùng `declare(strict_types=1);`, tuân thủ cấu trúc Laravel (`App\Http\Controllers`, `App\Http\Middleware`, `App\Http\Requests`, `App\Models`, `routes/api.php`).
+- **Chuẩn JSON Response** (theo `docs/api-contract.md`):
   - Thành công: `{ "success": true, "message": "...", "data": ..., "meta"?: { page, limit, total, total_pages } }`
   - Lỗi: `{ "success": false, "message": "...", "errors"?: { field: "..." } }` kèm HTTP status chuẩn (`400`, `401`, `403`, `404`, `409`, `422`, `500`, `503`).
 - **Bảo mật & Giao dịch DB**:
-  - Luôn dùng PDO prepared statements với named/positional parameters; không ghép chuỗi dữ liệu người dùng vào SQL.
-  - Mọi thao tác tạo đơn, cập nhật tồn kho biến thể (`VariantController::updateStock`), tạo/chuyển trạng thái đơn (`OrderController`) phải chạy trong transaction với `SELECT ... FOR UPDATE` (sắp xếp `variant_id` tăng dần khi khóa nhiều dòng để tránh deadlock).
+  - Luôn dùng Eloquent / Query Builder tham số hóa; không ghép chuỗi dữ liệu người dùng vào SQL.
+  - Validate input bằng FormRequest hoặc `Validator` và kiểm tra phân quyền (`CUSTOMER`, `ADMIN`) trên từng endpoint.
+  - Mọi thao tác tạo đơn, cập nhật tồn kho biến thể (`PATCH /api/variants/{id}/stock`), tạo/chuyển trạng thái đơn phải chạy trong `DB::transaction()` với `lockForUpdate()` (sắp xếp `variant_id` tăng dần khi khóa nhiều dòng để tránh deadlock).
   - Giữ đúng ràng buộc DB: `users.role` (`CUSTOMER`, `ADMIN`), `products.gender` (`MEN`, `WOMEN`, `UNISEX`), `orders.status` (`PENDING`, `CONFIRMED`, `SHIPPING`, `COMPLETED`, `CANCELLED`, `DELIVERY_FAILED`, `RETURN_REQUESTED`, `RETURNED`). Khi đơn chuyển sang `CANCELLED` hoặc `RETURNED`, phải hoàn lại tồn kho `product_variants.stock`.
-  - Không trả `password_hash` trong bất kỳ response nào.
+  - Không trả `password_hash`, stack trace hay chi tiết lỗi SQL trong bất kỳ response nào.
 
 ### Frontend (React)
 - **Code sạch & Lint**: Code phải pass `npm.cmd run lint` (`oxlint`) với **0 warnings, 0 errors** (tuân thủ `react/rules-of-hooks`, `react/only-export-components`, tránh `setState` đồng bộ trong `useEffect`).

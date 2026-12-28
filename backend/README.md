@@ -1,103 +1,58 @@
-# Clothing Store PHP REST API
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-Backend PHP thuần (không cần Composer) xây dựng dựa trên schema MySQL trong `database.sql` (`clothing_store`), hỗ trợ JWT authentication, phân quyền `CUSTOMER` / `ADMIN`, CORS cho React + Vite.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-## 1. Yêu cầu & Cài đặt
+## About Laravel
 
-- PHP >= 8.0 (cùng extension `pdo_mysql`, `mbstring`, `json`)
-- MySQL 8.0 (XAMPP hoặc MySQL Server độc lập)
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-### Import database
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-Tạo database `clothing_store` và import file `backend/database.sql`:
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-```sql
-CREATE DATABASE IF NOT EXISTS clothing_store CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-USE clothing_store;
-SOURCE D:/Code/DeTai/backend/database.sql;
+## Learning Laravel
+
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+
+## Agentic Development
+
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+
+```bash
+composer require laravel/boost --dev
+
+php artisan boost:install
 ```
 
-### Cấu hình `.env`
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
-File `.env` đã được tạo sẵn từ `.env.example`. Kiểm tra lại thông tin kết nối MySQL và đổi `JWT_SECRET` trước khi deploy:
+## Contributing
 
-```env
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_NAME=clothing_store
-DB_USER=root
-DB_PASS=
-JWT_SECRET=clothing-store-dev-secret-key-please-change-in-production-2026
-JWT_TTL_SECONDS=86400
-CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
-APP_ENV=development
-```
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-### Chạy server (PHP built-in server)
+## Code of Conduct
 
-```powershell
-cd D:\Code\DeTai\backend
-C:\xampp\php\php.exe -S localhost:8000 -t public
-```
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-Kiểm tra: `GET http://localhost:8000/api/health`
+## Security Vulnerabilities
 
-## 2. Tạo tài khoản Admin đầu tiên
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-Đăng ký bình thường qua `POST /api/auth/register`, sau đó nâng quyền trong MySQL:
+## License
 
-```sql
-UPDATE users SET role = 'ADMIN' WHERE email = 'admin@example.com';
-```
-
-## 3. Danh sách API
-
-### Health
-- `GET /api/health` — Kiểm tra API và kết nối MySQL
-
-### Auth
-- `POST /api/auth/register` — Đăng ký (`full_name`, `email`, `password`, `phone?`) -> trả về `token` + `user`
-- `POST /api/auth/login` — Đăng nhập (`email`, `password`) -> trả về `token` + `user`
-- `GET /api/auth/me` — Lấy thông tin tài khoản hiện tại *(Bearer token)*
-- `PUT /api/auth/me` — Cập nhật `full_name`, `phone` *(Bearer token)*
-- `PUT /api/auth/change-password` — Đổi mật khẩu (`current_password`, `new_password`) *(Bearer token)*
-
-### Users *(ADMIN)*
-- `GET /api/users?page=1&limit=20&role=CUSTOMER&q=...` — Danh sách người dùng
-- `GET /api/users/{id}` — Chi tiết người dùng
-- `PATCH /api/users/{id}/role` — Đổi quyền (`role`: `CUSTOMER` | `ADMIN`)
-
-### Categories
-- `GET /api/categories` — Danh sách danh mục kèm số sản phẩm
-- `GET /api/categories/{id}` — Chi tiết danh mục
-- `POST /api/categories` — Tạo danh mục (`name`) *(ADMIN)*
-- `PUT /api/categories/{id}` — Sửa danh mục (`name`) *(ADMIN)*
-- `DELETE /api/categories/{id}` — Xóa danh mục *(ADMIN)*
-
-### Products
-- `GET /api/products` — Danh sách sản phẩm + `variants` (`category_id`, `gender`, `q`, `min_price`, `max_price`, `in_stock=1`, `active=all|1|0` *(ADMIN)*, `sort=newest|oldest|price_asc|price_desc|name_asc`, `page`, `limit`)
-- `GET /api/products/{id}` — Chi tiết sản phẩm kèm toàn bộ `variants`
-- `POST /api/products` — Tạo sản phẩm (có thể gửi kèm mảng `variants: [{ size, color, stock }]`) *(ADMIN)*
-- `PUT /api/products/{id}` — Cập nhật sản phẩm *(ADMIN)*
-- `DELETE /api/products/{id}` — Ẩn sản phẩm (`active = 0`), hoặc `?hard=true` để xóa cứng nếu chưa có đơn hàng *(ADMIN)*
-
-### Product Variants
-- `GET /api/products/{productId}/variants` — Danh sách biến thể (size, color, stock) của sản phẩm
-- `POST /api/products/{productId}/variants` — Thêm biến thể (`size`, `color`, `stock`) *(ADMIN)*
-- `PUT /api/variants/{id}` — Cập nhật biến thể (`size`, `color`, `stock`) *(ADMIN)*
-- `PATCH /api/variants/{id}/stock` — Cập nhật tồn kho theo giá trị tuyệt đối (`{ "stock": 20 }`) hoặc cộng/trừ (`{ "delta": 5 }`) *(ADMIN)*
-- `DELETE /api/variants/{id}` — Xóa biến thể *(ADMIN)*
-
-### Orders *(Bearer token)*
-- `POST /api/orders` — Tạo đơn hàng (`receiver_name`, `receiver_phone`, `shipping_address`, `items: [{ variant_id, quantity }]`). Tự động kiểm tra `active`, trừ tồn kho trong transaction (`FOR UPDATE`), lưu `unit_price` theo giá sản phẩm tại thời điểm đặt.
-- `GET /api/orders` — Customer xem đơn của chính mình; Admin xem tất cả (lọc theo `status`, `user_id`, `q`, `page`, `limit`).
-- `GET /api/orders/{id}` — Chi tiết đơn hàng kèm `items` và `total_amount`.
-- `PATCH /api/orders/{id}/status` — Chuyển trạng thái đơn hàng (`{ "status": "..." }`):
-  - **Customer**: `PENDING -> CANCELLED` (hoàn tồn kho), `COMPLETED -> RETURN_REQUESTED`
-  - **Admin**: `PENDING -> CONFIRMED | CANCELLED`, `CONFIRMED -> SHIPPING | CANCELLED`, `SHIPPING -> COMPLETED | DELIVERY_FAILED`, `DELIVERY_FAILED -> SHIPPING | CANCELLED`, `RETURN_REQUESTED -> RETURNED | COMPLETED`
-  - Khi đơn chuyển sang `CANCELLED` hoặc `RETURNED`, tồn kho các `product_variants` trong đơn được hoàn lại tự động.
-- `POST /api/orders/{id}/cancel` — Hủy đơn nhanh (tương đương `PATCH /status` -> `CANCELLED`)
-- `POST /api/orders/{id}/return-request` — Yêu cầu trả hàng nhanh (tương đương `PATCH /status` -> `RETURN_REQUESTED`)
-
-### Admin Dashboard
-- `GET /api/admin/stats` — Thống kê tổng quan (`total_users`, `total_categories`, `active_products`, `total_orders`, `completed_revenue`, `orders_by_status`, `low_stock_variants`) *(ADMIN)*
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
