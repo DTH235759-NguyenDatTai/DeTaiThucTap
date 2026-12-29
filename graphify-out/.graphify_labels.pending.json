@@ -24,5 +24,8 @@
   "32": "queue.php",
   "33": "services.php",
   "34": "app.js",
-  "35": "welcome.blade.php"
+  "35": "welcome.blade.php",
+  "36": "client.js",
+  "37": "Task backend-06: Thêm ghi chú tiếng Việt ngắn gọn cho mỗi hàm trong Backend",
+  "38": "web.php"
 }

@@ -3,6 +3,7 @@ import { GENDER_LABELS } from '../../constants/catalog'
 import { formatPriceVND } from '../../utils/format'
 import CategoryArtwork from '../common/CategoryArtwork'
 
+// Hiển thị thẻ sản phẩm gồm ảnh/artwork, nhãn tồn kho, biến thể và giá bán
 export default function ProductCard({ product, onSelect }) {
   const [imgError, setImgError] = useState(false)
   const variants = product.variants || []

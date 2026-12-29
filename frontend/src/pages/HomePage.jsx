@@ -12,6 +12,7 @@ import { useDebounce } from '../hooks/useDebounce'
 import { useHealthCheck } from '../hooks/useHealthCheck'
 import { useProducts } from '../hooks/useProducts'
 
+// Trang chủ hiển thị banner, bộ lọc, danh sách sản phẩm, phân trang và modal chi tiết
 export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState('')
   const [selectedGender, setSelectedGender] = useState('')
@@ -25,6 +26,7 @@ export default function HomePage() {
   const debouncedSearch = useDebounce(searchInput.trim(), 300)
   const { healthStatus, setHealthStatus, categories } = useHealthCheck(reloadKey)
 
+  // Đánh dấu trạng thái API đang hoạt động khi tải dữ liệu thành công
   const handleOnline = useCallback(() => {
     setHealthStatus('online')
   }, [setHealthStatus])
@@ -40,11 +42,13 @@ export default function HomePage() {
     onOnline: handleOnline,
   })
 
+  // Cập nhật danh mục đang chọn và đưa trang về 1
   const handleCategoryChange = useCallback((catId) => {
     setSelectedCategory(catId)
     setPage(1)
   }, [])
 
+  // Áp dụng bộ lọc từ menu điều hướng trên header và cuộn xuống vùng sản phẩm
   const handleMenuSelect = useCallback(({ gender = '', categoryId = '', q = '' }) => {
     setSelectedGender(gender)
     setSelectedCategory(categoryId)
@@ -53,21 +57,25 @@ export default function HomePage() {
     document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [])
 
+  // Cập nhật từ khóa tìm kiếm và đặt lại trang về 1
   const handleSearchChange = useCallback((value) => {
     setSearchInput(value)
     setPage(1)
   }, [])
 
+  // Bật/tắt lọc chỉ hiện sản phẩm còn hàng và đặt lại trang về 1
   const handleInStockChange = useCallback((checked) => {
     setInStockOnly(checked)
     setPage(1)
   }, [])
 
+  // Đổi kiểu sắp xếp sản phẩm và đặt lại trang về 1
   const handleSortChange = useCallback((value) => {
     setSort(value)
     setPage(1)
   }, [])
 
+  // Xóa toàn bộ bộ lọc, từ khóa tìm kiếm và đưa về mặc định
   const handleResetFilters = useCallback(() => {
     setSelectedCategory('')
     setSelectedGender('')
@@ -121,8 +129,6 @@ export default function HomePage() {
               hasActiveFilter={hasActiveFilter}
               onResetFilters={handleResetFilters}
             />
-
-            <ErrorBanner error={error} onRetry={handleRefresh} />
 
             <ProductGrid
               loading={loading}

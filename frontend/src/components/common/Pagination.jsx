@@ -1,3 +1,4 @@
+// Hiển thị thanh điều hướng chuyển trang trước/sau cho danh sách sản phẩm
 export default function Pagination({ page, totalPages, onPageChange }) {
   if (totalPages <= 1) return null
 

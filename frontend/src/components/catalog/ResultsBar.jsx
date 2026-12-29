@@ -1,5 +1,6 @@
 import { GENDER_LABELS } from '../../constants/catalog'
 
+// Hiển thị tóm tắt số lượng kết quả đang lọc và nút xóa bộ lọc
 export default function ResultsBar({
   productCount,
   total,

@@ -1,3 +1,4 @@
+// Hiển thị banner giới thiệu cửa hàng và các thẻ thống kê nhanh
 export default function HeroBanner({ totalProducts, totalCategories, variantCount }) {
   return (
     <section className="hero-banner">

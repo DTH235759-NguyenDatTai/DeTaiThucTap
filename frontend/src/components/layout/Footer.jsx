@@ -1,3 +1,4 @@
+// Hiển thị chân trang với thông tin giới thiệu ứng dụng và endpoint API
 export default function Footer() {
   return (
     <footer className="site-footer">

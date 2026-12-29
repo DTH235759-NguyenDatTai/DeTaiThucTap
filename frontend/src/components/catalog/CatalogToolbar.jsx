@@ -1,6 +1,7 @@
 import CategoryTabs from './CategoryTabs'
 import FilterControls from './FilterControls'
 
+// Thanh công cụ chứa tab danh mục, ô tìm kiếm, lọc còn hàng và sắp xếp
 export default function CatalogToolbar({
   categories,
   selectedCategory,

@@ -1,3 +1,4 @@
+// Render biểu tượng SVG minh họa theo tên danh mục khi thiếu ảnh sản phẩm
 export default function CategoryArtwork({ categoryName }) {
   const key = (categoryName || '').toLowerCase()
 

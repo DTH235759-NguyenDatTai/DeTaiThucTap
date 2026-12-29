@@ -1,3 +1,4 @@
+// Hiển thị các thẻ khung xương mô phỏng trong lúc đang tải danh sách sản phẩm
 export default function ProductSkeleton({ count = 8 }) {
   return (
     <div className="product-grid">

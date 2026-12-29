@@ -1,5 +1,6 @@
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
 
+// Gửi yêu cầu GET tới API kèm tham số truy vấn và trả về payload JSON
 export async function apiGet(path, params = {}, signal) {
   const search = new URLSearchParams()
   for (const [key, value] of Object.entries(params)) {

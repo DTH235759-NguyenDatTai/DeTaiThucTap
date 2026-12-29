@@ -1,3 +1,4 @@
+// Hiển thị thông báo khi không có sản phẩm nào khớp điều kiện lọc
 export default function EmptyState({ hasActiveFilter, onResetFilters }) {
   return (
     <div className="empty-state">

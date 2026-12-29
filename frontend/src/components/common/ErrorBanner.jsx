@@ -1,3 +1,4 @@
+// Hiển thị thông báo lỗi tải dữ liệu kèm nút thử lại khi có sự cố API
 export default function ErrorBanner({ error, onRetry }) {
   if (!error) return null
 

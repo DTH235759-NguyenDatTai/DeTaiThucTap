@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { GENDER_LABELS, formatPriceVND } from '../api/client'
 
+// Hiển thị hình minh họa SVG tương ứng với tên danh mục khi sản phẩm chưa có ảnh
 function CategoryArtwork({ categoryName }) {
   const key = (categoryName || '').toLowerCase()
 
@@ -85,6 +86,7 @@ function CategoryArtwork({ categoryName }) {
   )
 }
 
+// Hiển thị thẻ thông tin tóm tắt của một sản phẩm trong lưới
 export default function ProductCard({ product, onSelect }) {
   const [imgError, setImgError] = useState(false)
   const variants = product.variants || []

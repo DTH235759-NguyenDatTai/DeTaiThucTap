@@ -1,3 +1,4 @@
+// Hiển thị dãy tab để lọc sản phẩm theo từng danh mục
 export default function CategoryTabs({ categories, selectedCategory, onCategoryChange }) {
   return (
     <div className="category-tabs" role="tablist" aria-label="Danh mục sản phẩm">

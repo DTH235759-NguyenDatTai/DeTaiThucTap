@@ -6,6 +6,7 @@ const HEALTH_LABELS = {
   offline: 'API Offline',
 }
 
+// Kiểm tra một mục menu cấp 1 trên header có đang được chọn hay không
 function isTopItemActive(item, selectedGender, selectedCategory) {
   if (item.key === 'ALL') {
     return selectedGender === '' && selectedCategory === ''
@@ -16,7 +17,9 @@ function isTopItemActive(item, selectedGender, selectedCategory) {
   return selectedGender === item.filter.gender
 }
 
+// Hiển thị thanh điều hướng đầu trang gồm logo, menu danh mục và trạng thái API
 export default function Header({ selectedGender, selectedCategory, onMenuSelect, healthStatus }) {
+  // Áp dụng bộ lọc khi chọn mục menu và bỏ focus khỏi nút vừa bấm
   const handleSelect = (filter, e) => {
     onMenuSelect(filter)
     e?.currentTarget?.blur()

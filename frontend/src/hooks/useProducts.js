@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getProducts } from '../api/productsApi'
 import { PAGE_LIMIT } from '../constants/catalog'
 
+// Gọi API lấy danh sách sản phẩm theo bộ lọc hiện tại và quản lý trạng thái tải/lỗi
 export function useProducts({
   selectedCategory,
   selectedGender,

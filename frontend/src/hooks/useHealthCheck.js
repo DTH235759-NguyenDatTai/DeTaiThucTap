@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getCategories } from '../api/categoriesApi'
 import { checkHealth } from '../api/healthApi'
 
+// Kiểm tra trạng thái kết nối API và tải danh sách danh mục khi khởi tạo hoặc reload
 export function useHealthCheck(reloadKey) {
   const [healthStatus, setHealthStatus] = useState('checking')
   const [categories, setCategories] = useState([])

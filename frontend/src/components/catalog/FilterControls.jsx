@@ -1,5 +1,6 @@
 import { SORT_OPTIONS } from '../../constants/catalog'
 
+// Nhóm điều khiển gồm ô tìm kiếm, checkbox chỉ còn hàng và dropdown sắp xếp
 export default function FilterControls({
   searchInput,
   onSearchChange,

@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import { GENDER_LABELS } from '../../constants/catalog'
 import { formatPriceVND } from '../../utils/format'
 
+// Hiển thị modal chi tiết sản phẩm và cho phép chọn biến thể size/màu
 export default function ProductModal({ product, onClose }) {
   const variants = product?.variants || []
   const [selectedId, setSelectedId] = useState(variants[0]?.id ?? null)
 
   useEffect(() => {
     if (!product) return
+    // Đóng modal khi người dùng nhấn phím Escape
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose()
     }

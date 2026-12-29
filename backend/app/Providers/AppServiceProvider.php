@@ -6,17 +6,13 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
+    // Đăng ký các dịch vụ của ứng dụng.
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
+    // Khởi tạo cấu hình và dịch vụ ứng dụng.
     public function boot(): void
     {
         //

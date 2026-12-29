@@ -1,3 +1,4 @@
+// Định dạng giá tiền sang chuỗi tiền tệ Việt Nam Đồng (VND)
 export function formatPriceVND(price) {
   return new Intl.NumberFormat('vi-VN', {
     style: 'currency',
