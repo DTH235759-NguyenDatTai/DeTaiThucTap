@@ -17,7 +17,7 @@ final class ApiContractTest extends TestCase
         DB::purge('sqlite');
         config(['app.jwt_secret' => str_repeat('t', 32)]);
         Schema::create('users', function (Blueprint $t): void { $t->id(); $t->string('full_name',100); $t->string('email',150)->unique(); $t->string('password_hash'); $t->string('phone',20)->nullable(); $t->string('role',20)->default('CUSTOMER'); $t->dateTime('created_at')->useCurrent(); });
-        Schema::create('categories', function (Blueprint $t): void { $t->id(); $t->string('name',100)->unique(); });
+        Schema::create('categories', function (Blueprint $t): void { $t->id(); $t->string('name',100)->unique(); $t->foreignId('parent_id')->nullable()->constrained('categories'); });
         Schema::create('products', function (Blueprint $t): void { $t->id(); $t->foreignId('category_id')->constrained(); $t->string('name',200); $t->text('description')->nullable(); $t->string('gender',10)->default('UNISEX'); $t->decimal('price',12,0); $t->string('image_url',500)->nullable(); $t->boolean('active')->default(true); $t->dateTime('created_at')->useCurrent(); });
         Schema::create('product_variants', function (Blueprint $t): void { $t->id(); $t->foreignId('product_id')->constrained(); $t->string('size',10); $t->string('color',30); $t->integer('stock')->default(0); $t->unique(['product_id','size','color']); });
         Schema::create('orders', function (Blueprint $t): void { $t->id(); $t->foreignId('user_id')->constrained(); $t->string('status',30)->default('PENDING'); $t->string('receiver_name',100); $t->string('receiver_phone',20); $t->string('shipping_address',500); $t->dateTime('created_at')->useCurrent(); });
@@ -59,5 +59,29 @@ final class ApiContractTest extends TestCase
         $this->withToken($customer)->postJson('/api/orders/'.$order.'/cancel')->assertOk();
         $this->assertSame(5,(int)DB::table('product_variants')->where('id',$variant)->value('stock'));
         $this->withToken($admin)->getJson('/api/admin/stats')->assertOk()->assertJsonStructure(['data'=>['total_users','total_categories','active_products','total_orders','completed_revenue','orders_by_status','low_stock_variants']]);
+    }
+
+    public function test_category_hierarchy_counts_filtering_and_validation(): void
+    {
+        [, $admin] = $this->user('ADMIN');
+        $parent = DB::table('categories')->insertGetId(['name'=>'Parent']);
+        $child = DB::table('categories')->insertGetId(['name'=>'Child', 'parent_id'=>$parent]);
+        $grandchild = DB::table('categories')->insertGetId(['name'=>'Grandchild', 'parent_id'=>$child]);
+        $direct = DB::table('products')->insertGetId(['category_id'=>$parent,'name'=>'Direct','price'=>10,'active'=>1]);
+        DB::table('products')->insert(['category_id'=>$child,'name'=>'Child active','price'=>10,'active'=>1]);
+        DB::table('products')->insert(['category_id'=>$child,'name'=>'Child inactive','price'=>10,'active'=>0]);
+        $list = $this->getJson('/api/categories')->assertOk();
+        $row = collect($list->json('data'))->firstWhere('id', $parent);
+        $this->assertSame(null, $row['parent_id']);
+        $this->assertSame(2, (int) $row['active_product_count']);
+        $this->assertSame(3, (int) $row['total_product_count']);
+        $this->withToken($admin)->getJson('/api/products?category_id='.$parent)->assertOk()
+            ->assertJsonFragment(['id'=>$direct,'category_id'=>$parent,'category_parent_id'=>null])
+            ->assertJsonFragment(['category_id'=>$child,'category_parent_id'=>$parent]);
+        $this->withToken($admin)->postJson('/api/categories',['name'=>'Invalid grandchild','parent_id'=>$child])->assertStatus(422);
+        $this->withToken($admin)->putJson('/api/categories/'.$child,['name'=>'Child','parent_id'=>$child])->assertStatus(422);
+        $this->withToken($admin)->putJson('/api/categories/'.$parent,['name'=>'Parent','parent_id'=>$grandchild])->assertStatus(422);
+        $this->withToken($admin)->putJson('/api/categories/'.$parent,['name'=>'Parent','parent_id'=>$child])->assertStatus(422);
+        $this->withToken($admin)->deleteJson('/api/categories/'.$parent)->assertStatus(409);
     }
 }

@@ -17,7 +17,7 @@ class ProductController
     // Tạo truy vấn sản phẩm kèm danh mục và biến thể.
     private function query()
     {
-        return Product::with(['category:id,name', 'variants']);
+        return Product::with(['category:id,name,parent_id', 'variants']);
     }
 
     // Chuẩn hóa dữ liệu sản phẩm trả về API.
@@ -25,6 +25,7 @@ class ProductController
     {
         $a = $p->toArray();
         $a['category_name'] = $p->category?->name;
+        $a['category_parent_id'] = $p->category?->parent_id;
         unset($a['category']);
         return $a;
     }
@@ -33,7 +34,11 @@ class ProductController
     public function index(Request $r)
     {
         $q = $this->query();
-        if ($r->filled('category_id')) $q->where('category_id', $r->query('category_id'));
+        if ($r->filled('category_id')) $q->where(function ($filter) use ($r): void {
+            $filter->where('category_id', $r->query('category_id'))->orWhereIn('category_id', function ($children) use ($r): void {
+                $children->select('id')->from('categories')->where('parent_id', $r->query('category_id'));
+            });
+        });
         if ($r->filled('gender')) $q->where('gender', $r->query('gender'));
         if ($r->filled('q')) $q->where('name', 'like', '%'.$r->query('q').'%');
         if ($r->filled('min_price')) $q->where('price', '>=', $r->query('min_price'));

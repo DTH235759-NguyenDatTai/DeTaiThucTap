@@ -100,32 +100,37 @@ Tài liệu này định nghĩa hợp đồng REST API chuẩn giữa `frontend/
   - `200`: `data: { id, full_name, email, phone, role, created_at }`
 
 ### 2.4 Categories
+Hỗ trợ cấu trúc danh mục 2 cấp (`parent_id = null` là danh mục cha, `parent_id != null` là danh mục con trực tiếp của một danh mục cha).
+
 - **`GET /api/categories`** *(Public)*
-  - `200`: `data: [{ id, name, active_product_count, total_product_count }]` (sắp xếp `id ASC`)
+  - `200`: `data: [{ id, name, parent_id, active_product_count, total_product_count }]` (sắp xếp `id ASC`; `parent_id` là `int|null`. Đối với danh mục cha có danh mục con, `active_product_count` và `total_product_count` bao gồm cả sản phẩm trực thuộc danh mục cha lẫn các danh mục con trực tiếp của nó)
 
 - **`GET /api/categories/{id}`** *(Public)*
-  - `200`: `data: { id, name }`
+  - `200`: `data: { id, name, parent_id }`
 
 - **`POST /api/categories`** *(ADMIN)*
-  - Body: `{ "name": string (max 100, unique) }`
-  - `201`: `data: { id, name }`, `message: "Category created"`
+  - Body: `{ "name": string (max 100, unique), "parent_id"?: int|null (phải tồn tại trong categories.id và bản thân danh mục cha đó phải có parent_id = null) }`
+  - `201`: `data: { id, name, parent_id }`, `message: "Category created"`
   - `409`: Trùng tên danh mục
+  - `422`: Lỗi validation (`name` không hợp lệ, `parent_id` không tồn tại hoặc vượt quá 2 cấp)
 
 - **`PUT /api/categories/{id}`** *(ADMIN)*
-  - Body: `{ "name": string (max 100, unique) }`
-  - `200`: `data: { id, name }`, `message: "Category updated"`
+  - Body: `{ "name": string (max 100, unique), "parent_id"?: int|null }`
+  - `200`: `data: { id, name, parent_id }`, `message: "Category updated"`
+  - `409`: Trùng tên danh mục
+  - `422`: Lỗi validation (`parent_id` tự trỏ chính nó, trỏ vào danh mục con, hoặc biến danh mục đang có con thành danh mục con)
 
 - **`DELETE /api/categories/{id}`** *(ADMIN)*
   - `200`: `data: null`, `message: "Category deleted"`
-  - `409`: Không thể xóa nếu danh mục còn sản phẩm
+  - `409`: Không thể xóa nếu danh mục còn sản phẩm hoặc còn danh mục con
 
 ### 2.5 Products
 - **`GET /api/products`** *(Optional Auth — Admin xem được cả `active=0` qua `active=all|1|0`, khách chỉ thấy `active=1`)*
-  - Query: `category_id`, `gender` (`MEN` | `WOMEN` | `UNISEX`), `q`, `min_price`, `max_price`, `in_stock` (`1` | `true`), `active` (`all` | `1` | `0`, chỉ ADMIN), `sort` (`newest` | `oldest` | `price_asc` | `price_desc` | `name_asc`), `page` (default 1), `limit` (default 12, max 100)
-  - `200`: `data: [{ id, category_id, category_name, name, description, gender, price, image_url, active, created_at, variants: [{ id, product_id, size, color, stock }] }]`, `meta: { page, limit, total, total_pages }`
+  - Query: `category_id` (nếu `category_id` là danh mục cha, trả về sản phẩm thuộc chính danh mục đó **và** thuộc các danh mục con trực tiếp có `parent_id = category_id`), `gender` (`MEN` | `WOMEN` | `UNISEX`), `q`, `min_price`, `max_price`, `in_stock` (`1` | `true`), `active` (`all` | `1` | `0`, chỉ ADMIN), `sort` (`newest` | `oldest` | `price_asc` | `price_desc` | `name_asc`), `page` (default 1), `limit` (default 12, max 100)
+  - `200`: `data: [{ id, category_id, category_name, category_parent_id, name, description, gender, price, image_url, active, created_at, variants: [{ id, product_id, size, color, stock }] }]`, `meta: { page, limit, total, total_pages }`
 
 - **`GET /api/products/{id}`** *(Optional Auth)*
-  - `200`: `data: { id, category_id, category_name, name, description, gender, price, image_url, active, created_at, variants: [...] }`
+  - `200`: `data: { id, category_id, category_name, category_parent_id, name, description, gender, price, image_url, active, created_at, variants: [...] }`
   - `404`: Không tìm thấy hoặc sản phẩm bị ẩn với người dùng thường
 
 - **`POST /api/products`** *(ADMIN)*

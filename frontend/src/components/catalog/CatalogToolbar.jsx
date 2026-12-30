@@ -14,7 +14,7 @@ export default function CatalogToolbar({
   onSortChange,
 }) {
   return (
-    <div className="catalog-toolbar">
+    <div className="d-flex flex-column gap-3 mb-3">
       <CategoryTabs
         categories={categories}
         selectedCategory={selectedCategory}

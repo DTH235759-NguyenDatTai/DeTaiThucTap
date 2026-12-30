@@ -25,9 +25,12 @@ DROP TABLE IF EXISTS `categories`;
 CREATE TABLE `categories` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `name` varchar(100) NOT NULL,
+  `parent_id` bigint DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `name` (`name`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  UNIQUE KEY `name` (`name`),
+  KEY `parent_id` (`parent_id`),
+  CONSTRAINT `categories_ibfk_1` FOREIGN KEY (`parent_id`) REFERENCES `categories` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -36,7 +39,7 @@ CREATE TABLE `categories` (
 
 LOCK TABLES `categories` WRITE;
 /*!40000 ALTER TABLE `categories` DISABLE KEYS */;
-INSERT INTO `categories` VALUES (1,'Áo'),(4,'Giày'),(5,'Phụ kiện'),(2,'Quần'),(3,'Váy');
+INSERT INTO `categories` (`id`,`name`,`parent_id`) VALUES (1,'Áo',NULL),(2,'Quần',NULL),(3,'Váy',NULL),(4,'Giày',NULL),(5,'Phụ kiện',NULL),(6,'Áo thun',1),(7,'Áo polo',1),(8,'Áo sơ mi',1),(9,'Áo khoác',1),(10,'Áo ba lỗ',1),(11,'Áo hoodie',1),(12,'Quần jean',2),(13,'Quần âu',2),(14,'Quần short',2),(15,'Quần kaki',2),(16,'Quần nỉ',2),(17,'Váy ngắn',3),(18,'Váy dài',3),(19,'Đầm',3),(20,'Giày thể thao',4),(21,'Giày da',4),(22,'Sandal',4),(23,'Giày cao gót',4),(24,'Giày búp bê',4),(25,'Sandal cao gót',4),(26,'Giày đế xuồng',4),(27,'Boot nữ',4),(28,'Giày Crocs',4),(29,'Dép',4),(30,'Thắt lưng',5),(31,'Nón',5),(32,'Túi xách',5),(33,'Charm Crocs',5);
 /*!40000 ALTER TABLE `categories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -129,7 +132,7 @@ CREATE TABLE `product_variants` (
 
 LOCK TABLES `product_variants` WRITE;
 /*!40000 ALTER TABLE `product_variants` DISABLE KEYS */;
-INSERT INTO `product_variants` VALUES (1,1,'M','Trắng',20),(2,1,'M','Đen',12),(3,1,'L','Trắng',5),(4,1,'L','Đen',15),(5,2,'M','Trắng',10),(6,2,'L','Xanh nhạt',8),(7,3,'M','Xám',12),(8,3,'L','Đen',9),(9,4,'29','Xanh',7),(10,4,'30','Xanh',10),(11,5,'M','Be',14),(12,5,'L','Đen',11),(13,6,'30','Đen',8),(14,6,'31','Xám',6),(15,7,'S','Hồng',8),(16,7,'M','Trắng',6),(17,8,'S','Đen',10),(18,8,'M','Be',9),(19,9,'M','Đen',5),(20,9,'L','Be',4),(21,10,'38','Trắng',10),(22,10,'40','Trắng',8),(23,11,'40','Nâu',6),(24,11,'41','Đen',7),(25,12,'38','Be',12),(26,12,'41','Đen',10),(27,13,'FREE','Đen',25),(28,13,'FREE','Be',18),(29,14,'FREE','Đen',15),(30,14,'FREE','Nâu',12),(31,15,'FREE','Kem',20),(32,15,'FREE','Đen',16),(33,16,'S','Trắng',10),(34,16,'M','Hồng',8);
+INSERT INTO `product_variants` VALUES (1,6,'M','Trắng',20),(2,8,'M','Đen',12),(3,11,'L','Trắng',5),(4,12,'L','Đen',15),(5,14,'M','Trắng',10),(6,13,'L','Xanh nhạt',8),(7,18,'M','Xám',12),(8,17,'L','Đen',9),(9,19,'29','Xanh',7),(10,20,'30','Xanh',10),(11,21,'M','Be',14),(12,22,'L','Đen',11),(13,31,'30','Đen',8),(14,30,'31','Xám',6),(15,32,'S','Hồng',8),(16,8,'M','Trắng',6),(17,8,'S','Đen',10),(18,8,'M','Be',9),(19,9,'M','Đen',5),(20,9,'L','Be',4),(21,10,'38','Trắng',10),(22,10,'40','Trắng',8),(23,11,'40','Nâu',6),(24,11,'41','Đen',7),(25,12,'38','Be',12),(26,12,'41','Đen',10),(27,13,'FREE','Đen',25),(28,13,'FREE','Be',18),(29,14,'FREE','Đen',15),(30,14,'FREE','Nâu',12),(31,15,'FREE','Kem',20),(32,15,'FREE','Đen',16),(33,16,'S','Trắng',10),(34,16,'M','Hồng',8);
 /*!40000 ALTER TABLE `product_variants` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -164,7 +167,7 @@ CREATE TABLE `products` (
 
 LOCK TABLES `products` WRITE;
 /*!40000 ALTER TABLE `products` DISABLE KEYS */;
-INSERT INTO `products` VALUES (1,1,'Áo thun basic','Vải cotton, cổ tròn, dễ phối đồ','UNISEX',150000,NULL,1,'2026-11-30 01:27:25'),(2,1,'Áo sơ mi tay dài','Vải cotton pha, phù hợp đi làm','MEN',280000,NULL,1,'2026-11-30 01:27:25'),(3,1,'Áo hoodie nỉ','Nỉ bông dày, có mũ và túi trước','UNISEX',350000,NULL,1,'2026-11-30 01:27:25'),(4,2,'Quần jean ống suông','Vải denim, lưng vừa, ống suông','UNISEX',390000,NULL,1,'2026-11-30 01:27:25'),(5,2,'Quần short kaki','Vải kaki, thoáng mát, mặc hằng ngày','MEN',220000,NULL,1,'2026-11-30 01:27:25'),(6,2,'Quần tây công sở','Vải ít nhăn, dáng đứng','MEN',360000,NULL,1,'2026-11-30 01:27:25'),(7,3,'Váy hoa nhí','Vải voan họa tiết hoa, dáng xòe','WOMEN',320000,NULL,1,'2026-11-30 01:27:25'),(8,3,'Chân váy chữ A','Lưng cao, dễ phối với áo thun và sơ mi','WOMEN',250000,NULL,1,'2026-11-30 01:27:25'),(9,3,'Đầm suông công sở','Thiết kế đơn giản, thanh lịch','WOMEN',420000,NULL,1,'2026-11-30 01:27:25'),(10,4,'Giày sneaker trắng','Đế cao su, đi êm, dễ phối đồ','UNISEX',550000,NULL,1,'2026-11-30 01:27:25'),(11,4,'Giày lười da','Da tổng hợp, kiểu xỏ chân tiện lợi','MEN',480000,NULL,1,'2026-11-30 01:27:25'),(12,4,'Dép sandal quai ngang','Nhẹ, đế chống trượt','WOMEN',190000,NULL,1,'2026-11-30 01:27:25'),(13,5,'Nón lưỡi trai','Vải kaki, có khóa chỉnh vòng đầu','UNISEX',120000,NULL,1,'2026-11-30 01:27:25'),(14,5,'Thắt lưng da','Da tổng hợp, mặt khóa kim loại','MEN',180000,NULL,1,'2026-11-30 01:27:25'),(15,5,'Túi tote vải','Vải canvas dày, đựng vừa laptop 14 inch','UNISEX',160000,NULL,1,'2026-11-30 01:27:25'),(16,1,'Áo kiểu nữ tay phồng','Vải voan nhẹ, tay phồng nữ tính','WOMEN',240000,NULL,1,'2026-11-30 01:27:25');
+INSERT INTO `products` VALUES (1,6,'Áo thun basic','Vải cotton, cổ tròn, dễ phối đồ','UNISEX',150000,NULL,1,'2026-11-30 01:27:25'),(2,8,'Áo sơ mi tay dài','Vải cotton pha, phù hợp đi làm','MEN',280000,NULL,1,'2026-11-30 01:27:25'),(3,11,'Áo hoodie nỉ','Nỉ bông dày, có mũ và túi trước','UNISEX',350000,NULL,1,'2026-11-30 01:27:25'),(4,12,'Quần jean ống suông','Vải denim, lưng vừa, ống suông','UNISEX',390000,NULL,1,'2026-11-30 01:27:25'),(5,14,'Quần short kaki','Vải kaki, thoáng mát, mặc hằng ngày','MEN',220000,NULL,1,'2026-11-30 01:27:25'),(6,13,'Quần tây công sở','Vải ít nhăn, dáng đứng','MEN',360000,NULL,1,'2026-11-30 01:27:25'),(7,18,'Váy hoa nhí','Vải voan họa tiết hoa, dáng xòe','WOMEN',320000,NULL,1,'2026-11-30 01:27:25'),(8,17,'Chân váy chữ A','Lưng cao, dễ phối với áo thun và sơ mi','WOMEN',250000,NULL,1,'2026-11-30 01:27:25'),(9,19,'Đầm suông công sở','Thiết kế đơn giản, thanh lịch','WOMEN',420000,NULL,1,'2026-11-30 01:27:25'),(10,20,'Giày sneaker trắng','Đế cao su, đi êm, dễ phối đồ','UNISEX',550000,NULL,1,'2026-11-30 01:27:25'),(11,21,'Giày lười da','Da tổng hợp, kiểu xỏ chân tiện lợi','MEN',480000,NULL,1,'2026-11-30 01:27:25'),(12,22,'Dép sandal quai ngang','Nhẹ, đế chống trượt','WOMEN',190000,NULL,1,'2026-11-30 01:27:25'),(13,31,'Nón lưỡi trai','Vải kaki, có khóa chỉnh vòng đầu','UNISEX',120000,NULL,1,'2026-11-30 01:27:25'),(14,30,'Thắt lưng da','Da tổng hợp, mặt khóa kim loại','MEN',180000,NULL,1,'2026-11-30 01:27:25'),(15,32,'Túi tote vải','Vải canvas dày, đựng vừa laptop 14 inch','UNISEX',160000,NULL,1,'2026-11-30 01:27:25'),(16,8,'Áo kiểu nữ tay phồng','Vải voan nhẹ, tay phồng nữ tính','WOMEN',240000,NULL,1,'2026-11-30 01:27:25');
 /*!40000 ALTER TABLE `products` ENABLE KEYS */;
 UNLOCK TABLES;
 

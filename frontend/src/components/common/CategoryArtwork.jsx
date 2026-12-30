@@ -32,7 +32,13 @@ export default function CategoryArtwork({ categoryName }) {
     )
   }
 
-  if (key.includes('giày') || key.includes('dép')) {
+  if (
+    key.includes('giày') ||
+    key.includes('dép') ||
+    key.includes('sandal') ||
+    key.includes('boot') ||
+    key.includes('crocs')
+  ) {
     return (
       <svg viewBox="0 0 80 80" className="product-placeholder-svg" aria-hidden="true">
         <path
@@ -47,7 +53,13 @@ export default function CategoryArtwork({ categoryName }) {
     )
   }
 
-  if (key.includes('phụ kiện')) {
+  if (
+    key.includes('phụ kiện') ||
+    key.includes('thắt lưng') ||
+    key.includes('nón') ||
+    key.includes('túi') ||
+    key.includes('charm')
+  ) {
     return (
       <svg viewBox="0 0 80 80" className="product-placeholder-svg" aria-hidden="true">
         <rect

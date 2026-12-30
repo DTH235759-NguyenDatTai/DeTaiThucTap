@@ -20,9 +20,11 @@ export default function ProductGrid({
   }
 
   return (
-    <div className="product-grid">
+    <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} onSelect={onSelectProduct} />
+        <div key={product.id} className="col">
+          <ProductCard product={product} onSelect={onSelectProduct} />
+        </div>
       ))}
     </div>
   )

@@ -1,17 +1,17 @@
-# Graph Report - DeTai  (2026-12-29)
+# Graph Report - DeTai  (2026-12-30)
 
 ## Corpus Check
-- 107 files · ~28,981 words
+- 109 files · ~30,407 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 21 file(s) not represented in the graph (top: (none) 18, .example 1, .xml 1)
 
 ## Summary
-- 503 nodes · 812 edges · 39 communities (21 shown, 18 thin omitted)
+- 530 nodes · 839 edges · 44 communities (21 shown, 23 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 25 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1239a620`
+- Built from commit: `571b7fe6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,7 +21,6 @@
 - Frontend Package Dependencies
 - Architecture Docs & Specs
 - User
-- Frontend API & Hooks
 - composer.json
 - OrderController.php
 - Illuminate\Database\Schema\Blueprint
@@ -43,18 +42,23 @@
 - Controller.php
 - client.js
 - Task backend-06: Thêm ghi chú tiếng Việt ngắn gọn cho mỗi hàm trong Backend
+- Task backend-07: Hỗ trợ danh mục cha–con (`parent_id`) và cập nhật 28 danh mục con + 16 sản phẩm mẫu
+- TestCase
+- ProductController.php
+- apiGet
+- Task backend-02: Triển khai Auth, Users, Categories, Products & Variants API
 
 ## God Nodes (most connected - your core abstractions)
 1. `HomePage()` - 15 edges
-2. `ApiResponse` - 13 edges
-3. `User` - 12 edges
-4. `react` - 11 edges
+2. `react` - 11 edges
+3. `ApiResponse` - 11 edges
+4. `User` - 11 edges
 5. `OrderController` - 10 edges
 6. `ProductController` - 10 edges
 7. `JwtService` - 10 edges
 8. `scripts` - 9 edges
-9. `AuthController` - 8 edges
-10. `Product` - 8 edges
+9. `apiGet()` - 8 edges
+10. `AuthController` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `4. Kiểm tra bắt buộc` --references--> `OrderController`  [INFERRED]
@@ -74,43 +78,35 @@
 ## Hyperedges (group relationships)
 - **Clothing Store Full-Stack Architecture** — agents_clothing_store, agents_frontend_stack, agents_backend_stack, agents_mysql_schema [EXTRACTED 1.00]
 
-## Communities (39 total, 18 thin omitted)
+## Communities (44 total, 23 thin omitted)
 
 ### Community 0 - "Illuminate\Http\Request"
-Cohesion: 0.09
-Nodes (12): AdminController, AuthController, CategoryController, OrderController, ProductController, {closure#2}(), UserController, VariantController (+4 more)
+Cohesion: 0.06
+Nodes (18): AdminController, AuthController, CategoryController, HealthController, OrderController, ProductController, {closure#2}(), UserController (+10 more)
 
 ### Community 1 - "Frontend Catalog Components"
-Cohesion: 0.07
-Nodes (29): getProducts(), App(), CatalogToolbar(), CategoryTabs(), FilterControls(), ProductCard(), ProductGrid(), ProductModal() (+21 more)
+Cohesion: 0.09
+Nodes (28): App(), CatalogToolbar(), CategoryTabs(), FilterControls(), ProductCard(), ProductGrid(), ProductModal(), ProductSkeleton() (+20 more)
 
 ### Community 2 - "Frontend Package Dependencies"
-Cohesion: 0.08
-Nodes (30): dependencies, react@^19.3.1, react-dom@^19.3.1, devDependencies, oxlint@^1.97.0, @types/react@^19.3.3, @types/react-dom@^19.3.0, vite@^8.4.3 (+22 more)
+Cohesion: 0.07
+Nodes (32): dependencies, bootstrap@^5.3.9, react@^19.3.1, react-dom@^19.3.1, devDependencies, oxlint@^1.97.0, @types/react@^19.3.3, @types/react-dom@^19.3.0 (+24 more)
 
 ### Community 3 - "Architecture Docs & Specs"
 Cohesion: 0.07
 Nodes (17): Backend Stack (Pure PHP >= 8.0, PDO, JWT HS256), Clothing Store (DeTai), Frontend Stack (React 19, Vite 8, oxlint), MySQL 8.0 Database (clothing_store), Admin Stats API (/api/admin/stats), Auth API (/api/auth/*), Categories API (/api/categories/*), Orders API & State Machine (/api/orders/*) (+9 more)
-
-### Community 4 - "User"
-Cohesion: 0.09
-Nodes (9): HealthController, AdminMiddleware, JwtAuthMiddleware, OptionalJwtAuthMiddleware, JwtService, {closure#4}(), 1. Mục tiêu, 3. Lưu ý thực hiện (+1 more)
-
-### Community 5 - "Frontend API & Hooks"
-Cohesion: 0.38
-Nodes (6): getCategories(), checkHealth(), API_BASE, apiGet(), getProductById(), useHealthCheck()
 
 ### Community 6 - "composer.json"
 Cohesion: 0.04
 Nodes (48): pestphp/pest-plugin, php-http/discovery, autoload, autoload-dev, psr-4, psr-4, config, allow-plugins (+40 more)
 
 ### Community 7 - "OrderController.php"
-Cohesion: 0.09
-Nodes (10): {closure#4}(), {closure#2}(), {closure#3}(), Category, Order, OrderItem, Product, ProductVariant (+2 more)
+Cohesion: 0.11
+Nodes (9): {closure#4}(), Category, Order, OrderItem, Product, ProductVariant, 2. File / Thư mục được phép sửa, 3. Lưu ý thực hiện (+1 more)
 
 ### Community 8 - "Illuminate\Database\Schema\Blueprint"
-Cohesion: 0.13
-Nodes (14): {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#3}() (+6 more)
+Cohesion: 0.10
+Nodes (15): SyncSubcategories, {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}() (+7 more)
 
 ### Community 9 - "backend/package.json"
 Cohesion: 0.11
@@ -129,16 +125,12 @@ Cohesion: 0.83
 Nodes (3): Dashed Alignment Guides, Lower Purple Gradient Slab, Upper Wireframe Slab
 
 ### Community 16 - "ApiContractTest"
-Cohesion: 0.15
-Nodes (8): ApiContractTest, ExampleTest, TestCase, 1. Mục tiêu, 2. File / Thư mục được phép sửa, 3. Yêu cầu Feature Test (`ApiContractTest.php`), 4. Kiểm tra bắt buộc, Task backend-04: Viết Feature Tests và kiểm tra toàn bộ API Laravel
+Cohesion: 0.19
+Nodes (6): ApiContractTest, 1. Mục tiêu, 2. File / Thư mục được phép sửa, 3. Yêu cầu Feature Test (`ApiContractTest.php`), 4. Kiểm tra bắt buộc, Task backend-04: Viết Feature Tests và kiểm tra toàn bộ API Laravel
 
 ### Community 17 - "2. Endpoints"
 Cohesion: 0.14
 Nodes (13): 1. Quy ước chung, 2.1 Health, 2.2 Auth, 2.3 Users *(ADMIN)*, 2.4 Categories, 2.5 Products, 2.6 Product Variants, 2.7 Orders *(Bearer)* (+5 more)
-
-### Community 18 - "UserFactory.php"
-Cohesion: 0.12
-Nodes (3): User, UserFactory, DatabaseSeeder
 
 ### Community 19 - "bootstrap/app.php"
 Cohesion: 0.32
@@ -160,25 +152,37 @@ Nodes (6): API_BASE, formatPriceVND(), GENDER_LABELS, CategoryArtwork(), Product
 Cohesion: 0.33
 Nodes (5): 1. Mục tiêu, 2. File / Thư mục được phép sửa, 3. Yêu cầu thực hiện, 4. Tiêu chí hoàn thành, Task backend-06: Thêm ghi chú tiếng Việt ngắn gọn cho mỗi hàm trong Backend
 
+### Community 39 - "Task backend-07: Hỗ trợ danh mục cha–con (`parent_id`) và cập nhật 28 danh mục con + 16 sản phẩm mẫu"
+Cohesion: 0.25
+Nodes (7): 1. Mục tiêu, 2. File / Thư mục được phép sửa, 3. Hợp đồng API phải tuân thủ (`docs/api-contract.md`), 4. Yêu cầu dữ liệu (`backend/database.sql` & lệnh `app:sync-subcategories`), 5. Yêu cầu kỹ thuật & Bảo mật, 6. Tiêu chí hoàn thành, Task backend-07: Hỗ trợ danh mục cha–con (`parent_id`) và cập nhật 28 danh mục con + 16 sản phẩm mẫu
+
+### Community 42 - "apiGet"
+Cohesion: 0.35
+Nodes (7): getCategories(), checkHealth(), API_BASE, apiGet(), getProductById(), getProducts(), useHealthCheck()
+
+### Community 43 - "Task backend-02: Triển khai Auth, Users, Categories, Products & Variants API"
+Cohesion: 0.50
+Nodes (3): 1. Mục tiêu, 2. File / Thư mục được phép sửa, Task backend-02: Triển khai Auth, Users, Categories, Products & Variants API
+
 ## Knowledge Gaps
 - **19 isolated node(s):** `MySQL 8.0 Database (clothing_store)`, `Admin Stats API (/api/admin/stats)`, `Auth API (/api/auth/*)`, `Categories API (/api/categories/*)`, `Products & Variants API (/api/products/*, /api/variants/*)` (+14 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 178 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 195 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **23 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `Frontend Catalog Components` to `Frontend Package Dependencies`, `Frontend API & Hooks`, `client.js`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+- **Why does `react` connect `Frontend Catalog Components` to `Frontend Package Dependencies`, `client.js`, `apiGet`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **What connects `MySQL 8.0 Database (clothing_store)`, `Admin Stats API (/api/admin/stats)`, `Auth API (/api/auth/*)` to the rest of the system?**
   _19 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Illuminate\Http\Request` be split into smaller, more focused modules?**
-  _Cohesion score 0.09220779220779221 - nodes in this community are weakly interconnected._
-- **Why does `User` connect `UserFactory.php` to `Illuminate\Http\Request`, `User`, `OrderController.php`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+  _Cohesion score 0.06317954745812518 - nodes in this community are weakly interconnected._
+- **Why does `@vitejs/plugin-react` connect `Frontend Package Dependencies` to `backend/package.json`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Should `Frontend Catalog Components` be split into smaller, more focused modules?**
-  _Cohesion score 0.07467532467532467 - nodes in this community are weakly interconnected._
-- **Why does `ApiResponse` connect `OrderController.php` to `Illuminate\Http\Request`, `User`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+  _Cohesion score 0.08928571428571429 - nodes in this community are weakly interconnected._
+- **Why does `ApiResponse` connect `Illuminate\Http\Request` to `OrderController.php`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Should `Frontend Package Dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.08387096774193549 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06612685560053981 - nodes in this community are weakly interconnected._

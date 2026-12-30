@@ -88,27 +88,39 @@ export default function HomePage() {
   const hasActiveFilter =
     selectedCategory !== '' || selectedGender !== '' || debouncedSearch !== '' || inStockOnly
 
+  const selectedCategoryObj = categories.find((cat) => String(cat.id) === String(selectedCategory))
+  const selectedParentObj =
+    selectedCategoryObj?.parent_id != null
+      ? categories.find((cat) => String(cat.id) === String(selectedCategoryObj.parent_id))
+      : null
+  const selectedCategoryLabel = selectedCategoryObj
+    ? selectedParentObj
+      ? `${selectedParentObj.name} › ${selectedCategoryObj.name}`
+      : selectedCategoryObj.name
+    : ''
+
   const variantCount = products.reduce((sum, p) => sum + (p.variants?.length || 0), 0)
 
   return (
-    <div className="page-shell">
+    <div className="min-vh-100 d-flex flex-column">
       <Header
         selectedGender={selectedGender}
         selectedCategory={selectedCategory}
+        categories={categories}
         onMenuSelect={handleMenuSelect}
         healthStatus={healthStatus}
       />
 
-      <main id="top">
+      <main id="top" className="flex-grow-1">
         <HeroBanner
           totalProducts={meta.total}
           totalCategories={categories.length}
           variantCount={variantCount}
         />
 
-        <section id="catalog" className="catalog-section">
+        <section id="catalog" className="py-4 py-md-5">
           <div className="container">
-            <h2 className="catalog-heading">Danh mục sản phẩm</h2>
+            <h2 className="catalog-heading fw-bold lh-sm mb-3">Danh mục sản phẩm</h2>
             <CatalogToolbar
               categories={categories}
               selectedCategory={selectedCategory}
@@ -124,11 +136,14 @@ export default function HomePage() {
             <ResultsBar
               productCount={products.length}
               total={meta.total}
+              selectedCategoryLabel={selectedCategoryLabel}
               selectedGender={selectedGender}
               debouncedSearch={debouncedSearch}
               hasActiveFilter={hasActiveFilter}
               onResetFilters={handleResetFilters}
             />
+
+            <ErrorBanner error={error} onRetry={() => setReloadKey((k) => k + 1)} />
 
             <ProductGrid
               loading={loading}

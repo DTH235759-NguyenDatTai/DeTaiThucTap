@@ -1,6 +1,7 @@
 {
   "0": "Illuminate\\Http\\Request",
-  "4": "User",
+  "4": "JwtService.php",
+  "5": "User",
   "6": "composer.json",
   "7": "OrderController.php",
   "8": "Illuminate\\Database\\Schema\\Blueprint",
@@ -27,5 +28,10 @@
   "35": "welcome.blade.php",
   "36": "client.js",
   "37": "Task backend-06: Thêm ghi chú tiếng Việt ngắn gọn cho mỗi hàm trong Backend",
-  "38": "web.php"
+  "38": "web.php",
+  "39": "Task backend-07: Hỗ trợ danh mục cha–con (`parent_id`) và cập nhật 28 danh mục con + 16 sản phẩm mẫu",
+  "40": "TestCase",
+  "41": "ProductController.php",
+  "42": "apiGet",
+  "43": "Task backend-02: Triển khai Auth, Users, Categories, Products & Variants API"
 }

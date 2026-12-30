@@ -1,33 +1,11 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  font-family: var(--sans);
   font-size: 15px;
   line-height: 1.55;
-  color: var(--ink);
-  background: var(--bg);
   -webkit-font-smoothing: antialiased;
-}
-
-button,
-input,
-select {
-  font: inherit;
-  color: inherit;
-}
-
-img {
-  display: block;
-  max-width: 100%;
 }
 
 code {
@@ -38,67 +16,10 @@ code {
   border-radius: 6px;
 }
 
-.container {
-  width: 1200px;
-  max-width: 100%;
-  margin: 0 auto;
-  padding-inline: 20px;
+.font-serif {
+  font-family: var(--serif);
 }
 
-.page-shell {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-main {
-  flex: 1;
-}
-
-.btn-primary,
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 14px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-primary {
-  background: var(--ink);
-  color: #fff;
-  border: 1px solid var(--ink);
-}
-
-.btn-primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.btn-secondary {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--border);
-}
-
-.btn-secondary:hover {
-  background: var(--surface-alt);
-}
-
-.btn-link {
-  background: none;
-  border: none;
+.text-accent {
   color: var(--accent);
-  font-weight: 600;
-  cursor: pointer;
-  padding: 4px 6px;
-}
-
-.btn-link:hover {
-  text-decoration: underline;
 }
